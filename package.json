@@ -1,0 +1,27 @@
+﻿{
+  "name": "e-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-POS - Multi-tenant commercial point of sale platform",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared",
+    "packages/validation",
+    "packages/config"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@e-pos/web",
+    "dev:web": "npm run dev --workspace=@e-pos/web",
+    "dev:api": "npm run start:dev --workspace=@e-pos/api",
+    "build": "npm run build --workspace=@e-pos/web && npm run build --workspace=@e-pos/api",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
